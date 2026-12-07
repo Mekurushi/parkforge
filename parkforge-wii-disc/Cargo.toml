@@ -2,6 +2,7 @@
 name = "parkforge-wii-disc"
 version.workspace = true
 edition.workspace = true
+license.workspace = true
 
 [dependencies]
 binrw = "0.14.2"

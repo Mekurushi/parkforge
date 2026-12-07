@@ -2,6 +2,7 @@
 name = "parkforge-build"
 version.workspace = true
 edition.workspace = true
+license.workspace = true
 
 [dependencies]
 fsc-compiler = { git = "https://github.com/Mekurushi/pokepark-fscript.git", rev ="fcaf081f4fb507ab0ec86e2049c27af1ef1c6839" }

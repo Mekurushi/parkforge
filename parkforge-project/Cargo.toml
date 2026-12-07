@@ -2,6 +2,7 @@
 name = "parkforge-project"
 version.workspace = true
 edition.workspace = true
+license.workspace = true
 
 [dependencies]
 parkforge-types = { path = "../parkforge-types" }
