@@ -4,9 +4,9 @@ version.workspace = true
 edition.workspace = true
 
 [dependencies]
-fsc-compiler = { git = "https://github.com/Mekurushi/pokepark-fscript.git", rev ="aa8e00882ee76ffbc79e378a037fa9767937ec63" }
-fsc-diagnostics = { git = "https://github.com/Mekurushi/pokepark-fscript.git", rev="aa8e00882ee76ffbc79e378a037fa9767937ec63" }
-fsb-patcher = { git = "https://github.com/Mekurushi/pokepark-fscript.git", rev ="aa8e00882ee76ffbc79e378a037fa9767937ec63" }
+fsc-compiler = { git = "https://github.com/Mekurushi/pokepark-fscript.git", rev ="fcaf081f4fb507ab0ec86e2049c27af1ef1c6839" }
+fsc-diagnostics = { git = "https://github.com/Mekurushi/pokepark-fscript.git", rev="fcaf081f4fb507ab0ec86e2049c27af1ef1c6839" }
+fsb-patcher = { git = "https://github.com/Mekurushi/pokepark-fscript.git", rev ="fcaf081f4fb507ab0ec86e2049c27af1ef1c6839" }
 parkforge-types = { path = "../parkforge-types" }
 parkforge-staging = { path = "../parkforge-staging" }
 rlb-domain = { git = "https://github.com/Mekurushi/pokepark-rlb.git", rev = "affccfdd5afe4a4e7f490da71f568e6d656581b1" }
