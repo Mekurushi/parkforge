@@ -20,5 +20,8 @@ pub use parkforge_game_tree::{ExtractionProgress, RebuildProgress};
 pub use parkforge_project::{
     Error as ProjectError, ProjectConfig, Result as ProjectResult, SourceMount, read_project_config,
 };
-pub use parkforge_types::{BuildConfig, BuildConfigValue, GameId, GameIdError};
+pub use parkforge_types::{
+    BuildConfig, BuildConfigValue, GameId, GameIdError, MakerCode, MakerCodeError,
+};
+pub use parkforge_wii_disc::DiscMetadata;
 pub use rebuild::{RebuildError, RebuildPaths, rebuild, rebuild_from};

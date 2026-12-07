@@ -1,7 +1,7 @@
 use crate::archive::{ArchiveFormat, pack_archive};
 use crate::compression::{CompressionFormat, compress};
 use crate::error::{Error, Result};
-use parkforge_wii_disc::rebuild_iso;
+use parkforge_wii_disc::{DiscMetadata, rebuild_iso, update_disc_metadata};
 use std::fs;
 use std::io::Write;
 use std::path::{Path, PathBuf};
@@ -14,7 +14,12 @@ pub enum RebuildProgress {
     Disc(parkforge_wii_disc::Progress),
 }
 
-pub fn rebuild_game_tree<F>(tree: &Path, destination_iso: &Path, mut progress: F) -> Result<()>
+pub fn rebuild_game_tree<F>(
+    tree: &Path,
+    destination_iso: &Path,
+    metadata: DiscMetadata<'_>,
+    mut progress: F,
+) -> Result<()>
 where
     F: FnMut(RebuildProgress),
 {
@@ -39,6 +44,8 @@ where
             total,
         });
     }
+
+    update_disc_metadata(&staged_tree, metadata)?;
 
     rebuild_iso(&staged_tree, destination_iso, |disc_progress| {
         progress(RebuildProgress::Disc(disc_progress));

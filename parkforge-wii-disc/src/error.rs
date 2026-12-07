@@ -52,6 +52,13 @@ pub enum Error {
         source: binrw::Error,
     },
 
+    #[error("failed to update banner metadata at {path:?}: {source}")]
+    BannerMetadata {
+        path: PathBuf,
+        #[source]
+        source: Box<dyn std::error::Error + Send + Sync>,
+    },
+
     #[error("partition {0} already added")]
     DuplicatePartition(PartitionKind),
 

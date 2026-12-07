@@ -6,6 +6,7 @@ edition.workspace = true
 [dependencies]
 binrw = "0.14.2"
 disc_riider = "0.2.2"
+md5 = "0.8.0"
 parkforge-types = { path = "../parkforge-types" }
 tempfile.workspace = true
 thiserror.workspace = true

@@ -49,6 +49,8 @@ impl ProjectConfig {
                 name: name.into(),
                 version: None,
                 maker_code: None,
+                title_id_prefix: None,
+                game_title: None,
             },
             games,
         }
@@ -80,11 +82,52 @@ pub fn read_project_config(path: &Path) -> Result<ProjectConfig> {
 #[derive(Debug, Deserialize, Serialize)]
 #[serde(rename_all = "kebab-case", deny_unknown_fields)]
 pub struct ProjectMetadata {
-    pub name: String, // name of the mod, probably later used for banner title
+    pub name: String,
     #[serde(skip_serializing_if = "Option::is_none")]
-    pub version: Option<String>, // free string field for now, planned to be used for banner title
+    pub version: Option<String>,
     #[serde(skip_serializing_if = "Option::is_none")]
-    pub maker_code: Option<MakerCode>, // target maker code the patched build should have
+    pub maker_code: Option<MakerCode>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub title_id_prefix: Option<u16>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub game_title: Option<String>,
+}
+
+impl ProjectMetadata {
+    pub fn set_version(&mut self, version: impl Into<String>) {
+        self.version = Some(version.into());
+    }
+
+    pub fn clear_version(&mut self) {
+        self.version = None;
+    }
+
+    pub fn set_game_title(&mut self, game_title: impl Into<String>) {
+        self.game_title = Some(game_title.into());
+    }
+
+    pub fn clear_game_title(&mut self) {
+        self.game_title = None;
+    }
+
+    pub fn set_title_id_prefix(&mut self, title_id_prefix: u16) {
+        self.title_id_prefix = Some(title_id_prefix);
+    }
+
+    pub fn clear_title_id_prefix(&mut self) {
+        self.title_id_prefix = None;
+    }
+
+    #[must_use]
+    pub fn effective_game_title(&self) -> String {
+        if let Some(game_title) = &self.game_title {
+            return game_title.clone();
+        }
+        if let Some(version) = &self.version {
+            return format!("{} v{version}", self.name);
+        }
+        self.name.clone()
+    }
 }
 
 #[derive(Debug, Deserialize, Serialize)]
