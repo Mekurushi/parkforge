@@ -1,54 +1,65 @@
 # Parkforge
 
-> Parkforge is currently a design concept without a usable implementation. Its
-> architecture and behavior may change during development
+Parkforge is a source-to-ISO toolchain for PokéPark Wii mods. It extracts a
+clean game ISO, applies project sources and patches, and rebuilds the result as
+a development ISO.
 
-Parkforge is an opinionated source-to-distribution toolchain for PokéPark Wii
-mods. It orchestrates extraction, source compilation, file patching, archive
-repacking, and ISO rebuilding as one reproducible project workflow.
+Parkforge is under development. Project formats and APIs may still change.
 
-## How Parkforge works
-
-A Parkforge project starts with an original game ISO and a source tree. 
-Parkforge extracts the original game ISO, applies the project's
-sources with its integrated tooling, and produces a complete build
-tree from which distributable packages or development ISOs can be created.
+## Project layout
 
 ```text
-original ISO
-    |
-    v
-immutable original/<game-id>/ baseline
-    +
-shared and revision-specific sources
-    |
-    v
-generated build/<game-id>/ tree
-    |
-    +--> rebuilt development ISO
-    `--> self-contained patch package
+project.toml
+original/<game-id>/
+src/shared/
+src/<game-id>/
+build/<game-id>/
+dist/
 ```
 
-The source layout:
+- `original/` contains immutable extracted game data.
+- `src/shared/` contains sources shared by every supported revision.
+- `src/<game-id>/` contains revision-specific sources and metadata.
+- `build/` contains generated game trees.
+- `dist/` contains rebuilt ISOs.
 
-- `src/shared/` contains sources that are used by all revision in the project.
-- `src/<game-id>/` contains revision-specific sources and patches.
-- Source files placed directly in the source tree create new game files.
-- `<target>.patch/` groups the sources and metadata needed to modify an existing game file.
+Loose sources create new files. A `<target>.patch/` directory modifies an
+existing file. Shared and revision-specific patch directories at the same path
+are merged before the patch is applied.
 
-Common formats and compilers for PokéPark are built-in and supported by Parkforge.
+Extracted `.dan` and `.dac` archives remain directories in the project tree and
+are repacked during ISO rebuilds.
 
-## Core Concepts
+## Project metadata
 
-- `original/` is an extracted game and contains the original files in a suitable way.
-- `src/` contains the mod source files.
-- `build/` and `dist/` contain generated output.
-- Distribution packages should be applicable without project sources or
-  developer toolchains.
+```toml
+[project]
+name = "Example mod"
+version = "0.1.0"
+maker-code = "99"
+title-id-prefix = 0x99
+# game-title = "Optional title override"
 
-## More information
+[games.R8AJ01]
+display-name = "PokéPark Wii (Japan)"
+```
 
-- Read the [project design](docs/DESIGN.md) for the intended architecture.
-- Explore the [PokéPark Wii demo project](examples/pokepark-wii-demo/README.md)
-  for a concrete project layout, shared sources, revision-specific file
-  patching, and the planned CLI workflow.
+The game title defaults to the project name followed by `v<version>`.
+`game-title` overrides it.
+
+`maker-code` changes the disc maker code.
+`title-id-prefix` changes the TMD and ticket title IDs, giving the modified game
+a separate title and save-data namespace.
+
+## Workflow
+
+```text
+clean ISO -> original/ + src/ -> build/ -> patched ISO
+```
+
+Use `parkforge --help` for the available commands.
+
+See the [PokéPark Wii demo project](examples/pokepark-wii-demo/) for a small
+source and patch example.
+
+Parkforge is licensed under the [MIT License](LICENSE).
