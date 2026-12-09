@@ -775,7 +775,7 @@ dependencies = [
 [[package]]
 name = "rlb-domain"
 version = "0.1.0"
-source = "git+https://github.com/Mekurushi/pokepark-rlb.git?rev=affccfdd5afe4a4e7f490da71f568e6d656581b1#affccfdd5afe4a4e7f490da71f568e6d656581b1"
+source = "git+https://github.com/Mekurushi/pokepark-rlb.git?rev=3f3e0df8d2e93cba7dc53b6d46fb3839ff8a5f9b#3f3e0df8d2e93cba7dc53b6d46fb3839ff8a5f9b"
 dependencies = [
  "encoding_rs",
  "rlb-error",
@@ -786,7 +786,7 @@ dependencies = [
 [[package]]
 name = "rlb-error"
 version = "0.1.0"
-source = "git+https://github.com/Mekurushi/pokepark-rlb.git?rev=affccfdd5afe4a4e7f490da71f568e6d656581b1#affccfdd5afe4a4e7f490da71f568e6d656581b1"
+source = "git+https://github.com/Mekurushi/pokepark-rlb.git?rev=3f3e0df8d2e93cba7dc53b6d46fb3839ff8a5f9b#3f3e0df8d2e93cba7dc53b6d46fb3839ff8a5f9b"
 dependencies = [
  "thiserror 2.0.21",
 ]
@@ -794,7 +794,7 @@ dependencies = [
 [[package]]
 name = "rlb-format"
 version = "0.1.0"
-source = "git+https://github.com/Mekurushi/pokepark-rlb.git?rev=affccfdd5afe4a4e7f490da71f568e6d656581b1#affccfdd5afe4a4e7f490da71f568e6d656581b1"
+source = "git+https://github.com/Mekurushi/pokepark-rlb.git?rev=3f3e0df8d2e93cba7dc53b6d46fb3839ff8a5f9b#3f3e0df8d2e93cba7dc53b6d46fb3839ff8a5f9b"
 dependencies = [
  "binrw 0.15.2",
  "rlb-error",

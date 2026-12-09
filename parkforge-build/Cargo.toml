@@ -10,7 +10,7 @@ fsc-diagnostics = { git = "https://github.com/Mekurushi/pokepark-fscript.git", r
 fsb-patcher = { git = "https://github.com/Mekurushi/pokepark-fscript.git", rev ="fcaf081f4fb507ab0ec86e2049c27af1ef1c6839" }
 parkforge-types = { path = "../parkforge-types" }
 parkforge-staging = { path = "../parkforge-staging" }
-rlb-domain = { git = "https://github.com/Mekurushi/pokepark-rlb.git", rev = "affccfdd5afe4a4e7f490da71f568e6d656581b1" }
+rlb-domain = { git = "https://github.com/Mekurushi/pokepark-rlb.git", rev = "3f3e0df8d2e93cba7dc53b6d46fb3839ff8a5f9b" }
 serde.workspace = true
 serde_yaml_ng = "0.10.0"
 thiserror.workspace = true
